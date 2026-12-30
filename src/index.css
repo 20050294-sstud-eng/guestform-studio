@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #141413;
+  --color-charcoal-soft: #1b1a18;
+  --color-charcoal-elevated: #21201d;
+  --color-ivory: #f6f2e9;
+  --color-warm-white: #fbf9f4;
+  --color-beige: #ece5d7;
+  --color-stone: #dad3c7;
+  --color-gold: #c2a97d;
+  --color-gold-soft: #d5c19c;
+  --color-taupe: #7e7466;
+  --color-linen: #beb7ab;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #141413;
+    color: #f6f2e9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #141413;
+  }
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.038;
+  z-index: 2;
+  background-image: radial-gradient(rgba(246, 242, 233, 0.9) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Slow cinematic Ken Burns camera drift */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 18s ease-out infinite alternate;
+}
+
+/* Pause cinematic motion when toggled or user prefers reduced motion */
+.motion-paused .animate-ken-burns {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+}
+
+/* Architectural editorial underline link */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.7;
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #141413;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3630;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c2a97d;
+}
